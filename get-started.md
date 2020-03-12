@@ -28,10 +28,11 @@ System.out.println(rpcResp.getResult());
 ```
 
 # [grpc-node](https://github.com/grpc/grpc-node) client
-`
-npm install --save grpc
-npm install --save @grpc/proto-loader
-`
+
+```
+npm install --save grpc  @grpc/proto-loader
+```
+
 ```
 
 
