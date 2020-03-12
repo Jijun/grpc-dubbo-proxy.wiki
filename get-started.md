@@ -46,7 +46,7 @@ System.out.println(rpcResp.getResult());
   const client = new dubbo.ProxyService('127.0.0.1:5050',
                                        grpc.credentials.createInsecure());
     client.InvokeProxy(request, function(err, response) {
-    console.log('result:', response.result);
+    console.log('result:', response);
   });
 
 
