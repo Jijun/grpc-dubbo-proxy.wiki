@@ -28,7 +28,10 @@ System.out.println(rpcResp.getResult());
 ```
 
 # [grpc-node](https://github.com/grpc/grpc-node) client
-`npm install grpc`
+`
+npm install --save grpc
+npm install --save @grpc/proto-loader
+`
 ```
 
 
@@ -42,6 +45,19 @@ System.out.println(rpcResp.getResult());
         types :['long'],
         values:JSON.stringify(values)
     };
+const PROTO_PATH = __dirname + '/clazz_method_param.proto';
+
+const grpc = require('grpc');
+const protoLoader = require('@grpc/proto-loader');
+const packageDefinition = protoLoader.loadSync(
+    PROTO_PATH,
+    {keepCase: true,
+     longs: String,
+     enums: String,
+     defaults: true,
+     oneofs: true
+    });
+const dubbo = grpc.loadPackageDefinition(packageDefinition).dubbo;
 // https://github.com/grpc/grpc/blob/master/examples/node/dynamic_codegen/greeter_client.js
   const client = new dubbo.ProxyService('127.0.0.1:5050',
                                        grpc.credentials.createInsecure());
