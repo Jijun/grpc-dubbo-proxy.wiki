@@ -14,7 +14,6 @@ server {
 	grpc_socket_keepalive on;
 
 	location / {
-		proxy_set_header accept-encoding gzip;
 		grpc_pass grpc://grpcservers;
 	}
 
