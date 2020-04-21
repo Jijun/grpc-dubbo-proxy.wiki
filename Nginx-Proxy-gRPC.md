@@ -19,5 +19,5 @@ server {
 
 	access_log /data/logs/nginx/grpc-dubbo.access.log full_log buffer=32k;
 	error_log /data/logs/nginx/grpc-dubbo.error.log;
-}
+     }
 `
