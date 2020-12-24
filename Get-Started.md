@@ -68,5 +68,42 @@ const dubbo = grpc.loadPackageDefinition(packageDefinition).dubbo;
 
 
 ```
+# grpc-go client 
+``` go
+```
+
+#grpc-python client
+```python
+MAX_MESSAGE_LENGTH = 100 << 10 << 10
+options = [
+            ('grpc.max_send_message_length', MAX_MESSAGE_LENGTH),
+            ('grpc.max_receive_message_length', MAX_MESSAGE_LENGTH)
+]
+
+channel = grpc.insecure_channel(config.GRPC_HOST, options = options, compression = grpc.Compression.Gzip)
+
+def grpc_stub():
+    return  clazz_method_param_pb2_grpc.ProxyServiceStub(channel)
+
+import atexit
+
+def exit_handler():
+    if channel:
+        channel.close()
+atexit.register(exit_handler)
+
+    values = f"[{pageId}]"
+    
+    req = ProxyRequest(interfaceName='com.example.dubbo.PersonService',
+                       version = '1.0.0',
+                       method='findById',
+                       types=['long'],
+                       values=values
+                       )
+    
+    reply = grpc_client.grpc_stub().InvokeProxy(req, compression = grpc.Compression.Gzip, timeout = 30)
+    return ujson.loads(reply.result)
+
+```
 
 
