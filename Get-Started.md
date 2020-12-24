@@ -70,10 +70,13 @@ const dubbo = grpc.loadPackageDefinition(packageDefinition).dubbo;
 ```
 # grpc-go client 
 ``` go
+
 ```
 
 # grpc-python client
 ```python
+import  grpc
+
 MAX_MESSAGE_LENGTH = 100 << 10 << 10
 options = [
             ('grpc.max_send_message_length', MAX_MESSAGE_LENGTH),
