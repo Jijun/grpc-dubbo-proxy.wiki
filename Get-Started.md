@@ -72,7 +72,7 @@ const dubbo = grpc.loadPackageDefinition(packageDefinition).dubbo;
 ``` go
 ```
 
-#grpc-python client
+# grpc-python client
 ```python
 MAX_MESSAGE_LENGTH = 100 << 10 << 10
 options = [
